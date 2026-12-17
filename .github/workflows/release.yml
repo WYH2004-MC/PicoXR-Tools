@@ -1,0 +1,77 @@
+name: Publish PicoXR-Tools
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picoxr-tools-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the release order and prepare notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 \
+            --json tagName --jq '.[].tagName')
+          if [[ -n "$previous" ]]; then
+            if [[ ! "$previous" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
+               ! printf '%s\n' "$previous" "$GITHUB_REF_NAME" | sort -V -C -u; then
+              echo "::error::Expected a newer release than $previous"
+              exit 1
+            fi
+            # Avoid publishing the previous version's notes when only the tag changed.
+            if git diff --quiet "refs/tags/$previous" HEAD -- changelog.md; then
+              git log --no-merges --format='- %s' "refs/tags/$previous..HEAD" > changelog.md
+              if [[ ! -s changelog.md ]]; then
+                echo "[Compare changes]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$previous...$GITHUB_REF_NAME)" > changelog.md
+              fi
+            fi
+          fi
+
+      - name: Build and verify the module
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export AAPT2="$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+          export R8_JAR="$RUNNER_TEMP/r8-8.3.37.jar"
+          if [[ ! -x "$AAPT2" || ! -f "$ANDROID_JAR" ]]; then
+            sdkmanager 'build-tools;34.0.0' 'platforms;android-34'
+          fi
+          # build_ksu.py checks the pinned SHA-256 before executing R8.
+          curl -fsSL --retry 3 -o "$R8_JAR" \
+            https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.3.37/r8-8.3.37.jar
+          python3 build_ksu.py --release --tag "$GITHUB_REF_NAME"
+          unzip -tq dist/PicoXR-Tools.zip
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          jq -e --arg base "$base" --arg tag "$GITHUB_REF_NAME" '
+            ("v" + .version == $tag) and
+            (.zipUrl == $base + "/PicoXR-Tools.zip") and
+            (.changelog == $base + "/changelog.md")
+          ' dist/update.json
+
+      - name: Publish the release with KernelSU update files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest \
+            --title "PicoXR-Tools $GITHUB_REF_NAME" --notes-file changelog.md \
+            dist/PicoXR-Tools.zip dist/update.json dist/changelog.md

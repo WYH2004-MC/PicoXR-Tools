@@ -1,0 +1,17 @@
+# Local build tools and credentials
+.local/
+.env
+*.p12
+*.jks
+*.keystore
+*.pass
+
+# Build outputs
+/dist/
+__pycache__/
+*.py[cod]
+*.zip
+*.apk
+
+# macOS
+.DS_Store

@@ -1,0 +1,303 @@
+:root {
+  --bg:#f6f7fb; --paper:#fff; --ink:#191f32; --weak:#60697e; --line:#e2e5ef;
+  --fill:#eff1f7; --accent:#5143cc; --selected:#e9e6ff; --ready:#137764;
+  --warn:#8e5018; --warning:#fff0d9; --ring:#8576f0; --gutter:22px;
+  color-scheme:light dark;
+  font:16px/1.45 system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+@media (prefers-color-scheme:dark) {
+  :root {--bg:#11131a; --paper:#191c26; --ink:#f3f4fa; --weak:#aab2c9; --line:#2b3041;
+    --fill:#252937; --accent:#b4aaff; --selected:#35305c; --ready:#6cd6b7;
+    --warn:#ffd39b; --warning:#382c1e; --ring:#b4aaff}
+}
+* {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden] {display:none!important}
+body {margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
+.wrap {max-width:940px; margin:auto; padding:0 var(--gutter)}
+header,footer {background:var(--paper); flex:none}
+header {border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+button,input {font:inherit; color:inherit; min-width:0; border:none; background:none}
+button {display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; cursor:pointer;
+  border-radius:13px; padding:0 14px; font-weight:600; font-size:15px; transition:background .14s; touch-action:manipulation}
+button:disabled {opacity:.46; cursor:default}
+button:focus-visible,.search:focus-within {outline:3px solid var(--ring); outline-offset:1px}
+button:active:not(:disabled) {filter:brightness(.92)}
+svg {width:21px; height:21px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.9; flex:none}
+.icons {position:absolute; display:none}
+.heading,.tools,.search,.guide-head,nav,footer .wrap,.entry,.ident {display:flex; align-items:center}
+.heading {gap:10px; padding:21px 0 18px}
+.logo {width:48px; height:48px; background:linear-gradient(140deg,#8067ff,#4f40d3 80%); border-radius:16px;
+  color:#fff; display:grid; place-items:center; margin-right:3px}
+.logo svg {width:30px; height:30px}
+#toMenu {background:var(--fill); color:var(--ink); margin-right:4px}
+.brand {margin-right:auto}
+h1,h2,p {margin:0}
+h1 {font-size:23px; line-height:1.3; font-weight:720; letter-spacing:-.5px; outline:none}
+#health {font-size:13px; margin-top:3px; color:var(--weak); display:flex; align-items:center; gap:7px}
+#health::before {content:""; background:currentColor; height:7px; width:7px; border-radius:50%; flex:none}
+#health.ok {color:var(--ready)}
+#health.bad {color:var(--warn)}
+.icon {min-width:44px; padding:0; color:var(--weak); flex:none}
+#language {padding:0 11px; font-size:14px; color:var(--ink); border:1px solid var(--line)}
+#language svg {width:17px}
+.tools {gap:10px}
+.search {background:var(--fill); color:var(--weak); flex:1; min-width:0; height:46px; padding:0 14px; border-radius:13px; gap:9px}
+input {width:100%; height:100%; padding:0; border:0; outline:0; color:var(--ink); font-size:16px}
+input::placeholder {color:var(--weak); opacity:1}
+#reload {background:var(--fill); height:46px; width:46px}
+nav {gap:24px; margin-top:7px; overflow:auto; scrollbar-width:none}
+nav button {min-height:49px; border-radius:0; font-size:15px; white-space:nowrap; flex:none;
+  color:var(--weak); padding:0 1px; border-bottom:3px solid transparent; padding-top:3px}
+nav b {font-size:12px; font-weight:650; border-radius:6px; background:var(--fill); padding:1px 6px}
+nav button[aria-pressed=true] {color:var(--accent); border-bottom-color:var(--accent)}
+nav button[aria-pressed=true] b {background:var(--selected)}
+main {min-height:0; overflow-y:auto; flex:1; overscroll-behavior-y:contain}
+main .wrap {padding-block:18px}
+
+/* Tool menu */
+#menu {display:flex; padding-bottom:env(safe-area-inset-bottom)}
+.menu-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:18px}
+.tool-card {
+  --tint:122,96,252;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  padding:0 19px 21px; gap:0; overflow:hidden; text-align:start; background:var(--paper);
+  border:1px solid var(--line); border-radius:24px; box-shadow:0 6px 20px #111a3408;
+  transition:border-color .16s,box-shadow .16s;
+}
+#awake {--tint:246,157,48}
+#adb {--tint:22,179,156}
+.art {
+  display:grid; place-items:center; position:relative; margin:0 -19px 16px;
+  height:clamp(136px,24vh,180px); background:linear-gradient(135deg,rgba(var(--tint),.07),rgba(var(--tint),.16));
+}
+.art::before {content:""; position:absolute; inset:0;
+  background:radial-gradient(rgba(var(--tint),.26) 1px,transparent 1.4px) center/17px 17px;
+  -webkit-mask-image:radial-gradient(ellipse,#000 25%,transparent 78%);
+  mask-image:radial-gradient(ellipse,#000 25%,transparent 78%)}
+.illustration {position:relative; width:auto; height:79%; max-width:88%; stroke:none; filter:drop-shadow(0 9px 8px rgba(var(--tint),.22))}
+.tool-label {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.tool-label strong {font-size:20px; font-weight:700; letter-spacing:-.4px}
+.tool-label svg {margin-inline-start:auto; color:var(--weak)}
+.intro {font-size:15px; line-height:1.6; font-weight:400; color:var(--weak); margin-top:7px; text-wrap:pretty}
+.badge {font-size:13px; padding:4px 9px; border-radius:9px; color:var(--warn); background:var(--warning)}
+.badge.active {color:var(--ready); background:#21b68b1c}
+.badge.active::before {content:""; display:inline-block; width:7px; height:7px; background:currentColor; margin-right:6px; border-radius:50%; vertical-align:2px}
+@media (hover:hover) {
+  .tool-card:hover {border-color:rgb(var(--tint)); box-shadow:0 7px 22px rgba(var(--tint),.14)}
+}
+@media (min-width:681px) and (max-width:900px) {
+  .menu-grid {gap:12px}
+  .tool-label {gap:4px}
+  .tool-label strong {font-size:17px}
+  .tool-label .badge {font-size:12px; padding:3px 6px}
+  .tool-label svg {width:16px}
+}
+@media (max-width:680px) {
+  .menu-grid {grid-template-columns:minmax(0,1fr); gap:16px; max-width:490px}
+  .tool-card {padding:18px 14px; border-radius:20px; display:grid; grid-template-columns:23% 1fr; column-gap:14px; align-items:center}
+  .art {height:auto; aspect-ratio:1; margin:0; border-radius:17px; grid-row:span 2; overflow:hidden}
+  .illustration {max-width:100%; width:100%; height:auto}
+  .tool-label {align-self:end; gap:7px}
+  .intro {align-self:start; margin-top:4px}
+}
+@media (min-width:681px) and (max-width:900px), (max-width:430px) {
+  .tool-label {position:relative; padding-right:18px}
+  .tool-label svg {position:absolute; right:0; top:3px; width:16px}
+}
+@media (max-height:540px) {
+  .art {max-height:105px; margin-bottom:10px}
+  .tool-card {padding-bottom:14px}
+  .tool-label strong {font-size:19px}
+  .intro {font-size:14px; margin-top:4px}
+}
+
+/* Library */
+#entries:not(:empty) {border:1px solid var(--line); background:var(--paper); border-radius:19px; overflow:hidden}
+.entry {gap:16px; padding:17px; position:relative}
+.entry+.entry {border-top:1px solid var(--line)}
+.entry.edited::before {content:""; background:var(--accent); width:4px; height:34px; border-radius:0 4px 4px 0; position:absolute; top:calc(50% - 17px); left:0}
+.ident {flex:1; min-width:0; gap:13px}
+.app-icon {width:46px; height:46px; flex:none; border-radius:14px; overflow:hidden; background:var(--selected); color:var(--accent);
+  display:grid; place-items:center; font-size:20px; font-weight:650; position:relative}
+.app-icon img {width:100%; height:100%; position:absolute; inset:0; object-fit:contain; background:var(--paper)}
+.info {min-width:0; flex:1; overflow-wrap:anywhere}
+.info strong {font-weight:640; font-size:16px; display:block; line-height:1.34}
+.info small {display:block; color:var(--weak); margin-top:3px; font-size:13px; line-height:1.3}
+.info .missing {color:var(--warn)}
+.options {display:flex; padding:4px; background:var(--fill); border-radius:14px; gap:2px; flex:none}
+.options button {min-height:41px; min-width:76px; font-size:14px; padding:0 14px; color:var(--weak); border-radius:10px}
+.options button[aria-pressed=true] {background:var(--paper); color:var(--ink); box-shadow:0 1px 4px #0c133419}
+.options button.mark[aria-pressed=true] {color:white; background:#5747d5}
+#empty {padding:36px 0; text-align:center; color:var(--weak)}
+#notice {font-size:14px; padding:12px 16px; margin:0 0 14px; background:var(--warning); color:var(--warn); border-radius:14px}
+footer {border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom)}
+footer .wrap {padding-block:13px; gap:9px}
+#summary {color:var(--weak); font-size:14px; flex:1}
+#save {background:#5747d5; color:white; padding:0 20px; min-height:48px}
+#save:disabled {background:var(--fill); color:var(--weak); opacity:.85}
+#save svg {width:18px}
+#reset {color:var(--accent)}
+dialog {background:var(--paper); color:var(--ink); border:0; border-radius:22px; padding:0; width:min(510px,94vw); max-height:88vh}
+dialog::backdrop {background:#10142d74}
+.guide-head {position:sticky; top:0; background:var(--paper); padding:14px 16px 10px 22px; justify-content:space-between; border-bottom:1px solid var(--line)}
+.guide-head h2 {font-size:20px}
+.guide-text {padding:16px 22px 22px; font-size:15px}
+.guide-text p+p {margin-top:12px; color:var(--weak)}
+dl {display:grid; grid-template-columns:auto 1fr; column-gap:14px; row-gap:12px; background:var(--bg); padding:16px; border-radius:16px}
+dt {font-weight:650}
+dd {color:var(--weak); margin:0}
+@media (hover:hover) {
+  button:not(.tool-card):not([aria-pressed=true]):not(:disabled):not(#save):hover {background:var(--selected); color:var(--accent)}
+}
+@media (max-width:680px) {
+  :root {--gutter:16px}
+  .heading {padding:16px 0; gap:6px}
+  .logo {width:42px; height:42px; border-radius:13px; margin-right:5px}
+  .logo svg {width:26px}
+  h1 {font-size:20px}
+  .entry {align-items:stretch; flex-direction:column; gap:12px; padding:15px}
+  .entry.edited::before {top:21px}
+  .app-icon {width:42px; height:42px}
+  .options button {min-height:43px; flex:1; min-width:0; padding:0 6px}
+  :lang(en) .options button:last-child {flex:1.75}
+  nav {gap:18px}
+  nav button {font-size:14px}
+  #language {padding:0 9px}
+  #save {padding:0 14px}
+  #reset {padding:0 8px}
+}
+@media (max-width:408px) {
+  :root {--gutter:11px}
+  .logo {width:38px; height:38px}
+  h1 {font-size:19px}
+  nav {gap:10px; justify-content:space-between}
+  nav button {font-size:13px; gap:4px}
+  nav b {padding:1px 4px}
+  .entry {padding:13px 12px}
+  .options button {font-size:13px; padding:0 3px}
+  footer .wrap {gap:4px}
+  #summary {font-size:12px}
+  #save {font-size:14px; padding:0 10px}
+  #save svg {display:none}
+}
+@media (max-height:540px) {
+  .heading {padding:5px 0}
+  .logo {width:36px; height:36px}
+  #health {font-size:12px}
+  h1 {font-size:17px}
+  nav {margin-top:1px}
+  nav button,.search,#reload {min-height:40px; height:40px}
+  footer .wrap {padding-block:6px}
+  #save {min-height:40px}
+}
+
+/* Backups and import review */
+#backups {min-height:46px; background:var(--selected); color:var(--accent); flex:none; gap:8px}
+#backupPane {width:min(560px,94vw); overscroll-behavior:contain}
+#backupPane .guide-head {z-index:2}
+.backup-body {padding:18px 22px 20px; font-size:15px}
+.backup-actions,.review-buttons,.file-head,.diff-row {display:flex; align-items:center; gap:12px}
+.backup-actions {margin-top:16px}
+.backup-actions button {flex:1; min-height:48px; white-space:nowrap}
+#exportFile,#stageRules {background:#5747d5; color:#fff}
+#importFile,#backToFiles {background:var(--selected); color:var(--accent)}
+#backupMessage {color:var(--ready); background:var(--fill); border-radius:12px; padding:12px 14px;
+  margin-top:14px; font-size:14px; overflow-wrap:anywhere}
+#backupMessage.problem {color:var(--warn); background:var(--warning)}
+.file-head {justify-content:space-between; margin:22px 0 12px}
+.file-head h3 {margin:0; font-size:16px}
+.file-head code {font:13px/1.3 ui-monospace,monospace; color:var(--weak)}
+#backupFiles,#diffList {border:1px solid var(--line); border-radius:15px; overflow:hidden}
+.backup-row {padding:14px; min-height:55px; width:100%; border-radius:0; gap:12px; text-align:start; font-weight:500}
+.backup-row bdi {flex:1; overflow-wrap:anywhere}
+.backup-row svg {color:var(--accent)}
+.backup-row svg:last-child {color:var(--weak); width:17px}
+.backup-row+.backup-row,.diff-row+.diff-row {border-top:1px solid var(--line)}
+.empty-files {padding:20px 14px; background:var(--bg); color:var(--weak); font-size:14px; text-align:center}
+.file-note,#reviewHint {font-size:14px; margin-top:14px; color:var(--weak)}
+#previewName {display:block; font-size:15px; overflow-wrap:anywhere}
+#restoreModes {margin:15px 0 10px}
+#restoreModes button {flex:1; transition:none}
+#modeHelp {font-size:14px; color:var(--weak)}
+#diffSummary {font-weight:600; font-size:14px; margin:18px 0 10px}
+.diff-row {padding:13px 14px}
+.diff-row strong {font-size:15px}
+.diff-row>span {font-weight:600; font-size:14px; max-width:48%; color:var(--accent); text-align:end}
+.diff-row.drop>span,.diff-row.skip>span {color:var(--warn)}
+.diff-row.same>span {font-weight:400; color:var(--weak)}
+.review-buttons {position:sticky; bottom:0; padding:14px 22px; border-top:1px solid var(--line);
+  justify-content:flex-end; background:var(--paper)}
+.review-buttons button {min-height:46px}
+@media(max-width:560px) {
+  #backups {width:46px; padding:0}
+  #backups span {display:none}
+  .backup-body {padding:16px}
+  .review-buttons {padding:12px 16px}
+  .backup-actions {gap:9px}
+  .backup-actions button {padding:0 6px; font-size:14px}
+}
+@media(max-width:408px) {
+  .tools {gap:6px}
+  .search {padding:0 8px; gap:6px}
+  input {font-size:14px}
+  .review-buttons button {font-size:14px; padding:0 10px}
+  .diff-row {padding:11px; flex-direction:column; align-items:stretch; gap:5px}
+  .diff-row>span {text-align:start; max-width:none}
+}
+@media(max-height:540px) {#backups {min-height:40px; height:40px}}
+
+/* Boot settings */
+#awakePane .wrap,#adbPane .wrap {max-width:700px; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.settings-panel {background:var(--paper); padding:22px; font-size:15px; border-radius:20px; border:1px solid var(--line)}
+.tool-status {display:flex; align-items:center; gap:11px; padding:12px 10px 12px 16px; background:var(--fill); border-radius:14px}
+.tool-status>div {flex:1; min-width:0}
+.tool-status>svg {width:25px; height:25px}
+.tool-status.on>svg,.tool-status.on strong {color:var(--ready)}
+.status-detail {font-size:13px; color:var(--weak)}
+#awakeDesc {margin:14px 0 12px}
+.session-option {display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:60px; border-top:1px solid var(--line)}
+.session-option select {background:var(--fill); font:inherit; color:inherit; border:0; border-radius:11px; padding:10px 12px; min-height:44px; min-width:42%}
+.boot-option {cursor:pointer}
+.boot-option input[role=switch] {appearance:none; -webkit-appearance:none; flex:none; width:48px; height:28px; border-radius:14px; background:var(--weak); padding:4px; margin:0; cursor:pointer}
+.boot-option input[role=switch]::before {content:""; display:block; width:20px; height:20px; border-radius:50%; background:white}
+.boot-option input[role=switch]:checked {background:#5747d5}
+.boot-option input[role=switch]:checked::before {transform:translateX(20px)}
+.boot-option input[role=switch]:focus-visible {outline:3px solid var(--ring); outline-offset:3px}
+.boot-option input[role=switch]:disabled {opacity:.55}
+.setting-help {font-size:14px; color:var(--weak); margin-top:-4px}
+.wake-caution,#wakeWarning {font-size:14px; margin:10px 0 0; color:var(--weak)}
+#awakePane #wakeWarning,#adbWarning {color:var(--warn); background:var(--warning); padding:10px; border-radius:12px}
+#toggleWake {width:100%; margin-top:18px; min-height:48px; background:#5747d5; color:white}
+#toggleWake.stop {background:#b8344a}
+@media (max-width:580px) {
+  .settings-panel {padding:16px}
+}
+@media (max-width:365px) {
+  h1 {font-size:17px}
+  #language svg {display:none}
+  .session-option select {padding:8px; font-size:14px}
+}
+
+#adbPane .boot-option {border:0; margin-top:6px}
+#adbWarning {margin-top:12px; font-size:14px}
+.connect {margin:20px 0; padding-top:18px; border-top:1px solid var(--line)}
+.connect code {display:block; padding:13px; margin:10px 0; color:var(--accent); background:var(--fill);
+  border-radius:12px; overflow-wrap:anywhere; font:15px/1.5 ui-monospace,monospace; user-select:text}
+.connect p,#adbCaution {font-size:14px; color:var(--weak)}
+#adbCaution {padding:12px 14px; background:var(--warning); color:var(--warn); border-radius:12px}
+
+/* Sleep policies are separate from the optional wake worker. */
+#awakePane .wrap {display:grid; gap:16px; align-items:start}
+.policy-heading {display:flex; align-items:center; justify-content:space-between; margin-block:-8px 6px}
+#awakePane h2 {font-size:19px; font-weight:680}
+#sessionTitle {margin-bottom:13px}
+.model-note {font-size:14px; color:var(--accent); margin-bottom:14px}
+.policies .setting-help {margin-bottom:16px}
+.policies .boot-option {font-weight:600}
+.policy-help {font-size:14px; padding:13px 15px; background:var(--fill); color:var(--weak); border-radius:13px}
+.policy-note {font-size:14px; color:var(--warn); margin:-8px 0 14px}
+#policyWarning {font-size:14px; color:var(--warn); background:var(--warning); padding:10px; border-radius:12px; margin-top:12px}
+@media (min-width:840px) {
+  #awakePane .wrap {max-width:940px; grid-template-columns:minmax(0,4fr) minmax(0,5fr)}
+}

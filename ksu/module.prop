@@ -1,0 +1,7 @@
+id=picoxr_tools
+name=PicoXR-Tools
+version=1.0.0
+versionCode=1000000
+author=WYH2004
+description=管理资源库分区、防休眠、自动唤醒和网络 ADB。需要 meta-overlayfs。Manage library tabs, sleep, auto-wake and ADB over TCP. Requires meta-overlayfs.
+updateJson=https://github.com/WYH2004-MC/PicoXR-Tools/releases/latest/download/update.json

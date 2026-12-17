@@ -1,0 +1,2 @@
+com.vrchat.android game
+com.google.android.apps.youtube.vr.pico app

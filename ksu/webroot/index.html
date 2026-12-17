@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>PicoXR-Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="backup.js" defer></script>
+  <script src="awake.js" defer></script>
+  <script src="power.js" defer></script>
+  <script src="adb.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="headset" viewBox="0 0 32 32">
+      <path d="M5 9c5-2 17-2 22 0 2 1 3 12 1 14-1.5 1.5-7 1.5-9-.5L16 19l-3 3.5C11 24.5 5.5 24.5 4 23 2 21 3 10 5 9Z" stroke-width="2.5"/>
+      <path d="M8 14h3m10 0h3" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><path d="M3 3h18v5H3zM5 8v12h14V8M10 12h4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="txt" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.8Q12 12.5 12 14m0 3v.1"/></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-13v7h-7"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <div class="heading">
+        <span class="logo" id="logo" aria-hidden="true"><svg><use href="#headset"/></svg></span>
+        <button id="toMenu" type="button" class="icon" data-hint="menu" hidden><svg><use href="#back"/></svg></button>
+        <div class="brand"><h1 id="pageTitle" tabindex="-1">PicoXR-Tools</h1><div id="health" role="status" hidden></div></div>
+        <button id="language" class="icon" type="button"><svg><use href="#globe"/></svg><span></span></button>
+        <button id="about" class="icon" type="button" data-hint="help" hidden><svg><use href="#question"/></svg></button>
+      </div>
+      <div id="libraryTools" hidden>
+        <div class="tools">
+          <label class="search"><svg><use href="#lens"/></svg><input type="search" autocomplete="off" spellcheck="false" id="query"></label>
+          <button id="reload" class="icon" type="button" data-hint="reload"><svg><use href="#loop"/></svg></button>
+          <button id="backups" type="button" disabled data-hint="backups"><svg><use href="#archive"/></svg><span data-t="backups"></span></button>
+        </div>
+        <nav id="tabs">
+          <button type="button" data-filter="all"><span data-t="all"></span><b></b></button>
+          <button type="button" data-filter="assigned"><span data-t="assigned"></span><b></b></button>
+          <button type="button" data-filter="changed"><span data-t="changed"></span><b></b></button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="menu">
+    <div class="wrap menu-grid">
+      <button id="library" class="tool-card" type="button" aria-labelledby="libraryTitle" aria-describedby="libraryIntro edits">
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 184 132" class="illustration">
+            <defs>
+              <linearGradient id="panel" x2="0.8" y2="1"><stop stop-color="#a294ff"/><stop offset="1" stop-color="#5442dc"/></linearGradient>
+              <path id="layer" d="M30 43Q24 40 30 37L84 10Q92 6 100 10L154 37Q160 40 154 43L100 70Q92 74 84 70Z"/>
+            </defs>
+            <use href="#layer" y="47" fill="#4d3ac6"/>
+            <use href="#layer" y="42" fill="#9789f5"/>
+            <use href="#layer" y="26" fill="#6651db"/>
+            <use href="#layer" y="21" fill="#c2baff"/>
+            <use href="#layer" y="5" fill="#5946d2"/>
+            <use href="#layer" fill="url(#panel)"/>
+            <g transform="matrix(1 .5 -1 .5 92 18)" fill="#fff">
+              <rect width="19" height="19" rx="4"/><rect x="25" width="19" height="19" rx="4" opacity=".72"/>
+              <rect y="25" width="19" height="19" rx="4" opacity=".72"/><rect x="25" y="25" width="19" height="19" rx="4"/>
+            </g>
+          </svg>
+        </span>
+        <span class="tool-label"><strong id="libraryTitle" data-t="library"></strong><span class="badge" id="edits" hidden></span><svg aria-hidden="true"><use href="#forward"/></svg></span>
+        <span id="libraryIntro" class="intro" data-t="libraryIntro"></span>
+      </button>
+      <button id="awake" class="tool-card" type="button" aria-labelledby="awakeTitle" aria-describedby="awakeIntro wakeBadge">
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 184 132" class="illustration">
+            <defs>
+              <linearGradient id="sunlight" x2=".35" y2="1"><stop stop-color="#ffdd76"/><stop offset="1" stop-color="#ff8d31"/></linearGradient>
+            </defs>
+            <circle cx="92" cy="67" r="55" fill="#ffbd48" opacity=".12"/>
+            <circle cx="92" cy="67" r="42" fill="#ffcb64" opacity=".28"/>
+            <path stroke="#ffac38" stroke-width="7" d="M92 16v9m0 84v9M41 67h9m84 0h9M56 31l6.5 6.5M121.5 96.5 128 103M56 103l6.5-6.5m59-59L128 31"/>
+            <circle cx="92" cy="70" r="32" fill="#e6792f"/>
+            <circle cx="92" cy="66" r="32" fill="url(#sunlight)"/>
+            <path stroke="#fff4bd" stroke-width="5" d="M71 65q1-15 17-20"/>
+          </svg>
+        </span>
+        <span class="tool-label"><strong id="awakeTitle" data-t="awake"></strong><span class="badge" id="wakeBadge" hidden></span><svg aria-hidden="true"><use href="#forward"/></svg></span>
+        <span id="awakeIntro" class="intro" data-t="awakeIntro"></span>
+      </button>
+      <button id="adb" class="tool-card" type="button" aria-labelledby="adbTitle" aria-describedby="adbIntro">
+        <span class="art" aria-hidden="true">
+          <svg viewBox="0 0 184 132" class="illustration">
+            <defs>
+              <linearGradient id="consoleGlass" x2=".74" y2="1"><stop stop-color="#5bdac4"/><stop offset="1" stop-color="#099992"/></linearGradient>
+            </defs>
+            <rect x="32" y="26" width="120" height="89" rx="17" fill="#08796f"/>
+            <rect x="32" y="20" width="120" height="89" rx="17" fill="url(#consoleGlass)"/>
+            <path stroke="#d2fff7" stroke-width="2" opacity=".65" d="M33 44h118"/>
+            <g fill="#e5fffa"><circle cx="48" cy="33" r="3"/><circle cx="59" cy="33" r="3"/><circle cx="70" cy="33" r="3"/></g>
+            <path stroke="white" stroke-width="8" d="m62 62 16 14-16 14m30 0h28"/>
+          </svg>
+        </span>
+        <span class="tool-label"><strong id="adbTitle" data-t="adb"></strong><svg aria-hidden="true"><use href="#forward"/></svg></span>
+        <span id="adbIntro" class="intro" data-t="adbIntro"></span>
+      </button>
+    </div>
+  </main>
+  <main id="scroll" hidden>
+    <div class="wrap">
+      <div id="notice" role="alert" hidden></div>
+      <div id="entries"></div>
+      <p id="empty" hidden></p>
+    </div>
+  </main>
+  <footer id="actions" hidden><div class="wrap">
+    <span id="summary" aria-live="polite"></span>
+    <button type="button" id="reset" data-t="undo" disabled></button>
+    <button type="button" id="save" disabled><svg><use href="#check"/></svg><span data-t="apply"></span></button>
+  </div></footer>
+  <dialog id="help" aria-labelledby="guideTitle">
+    <div class="guide-head"><h2 id="guideTitle" data-t="help"></h2><button class="icon" type="button" id="dismiss" data-hint="close"><svg><use href="#close"/></svg></button></div>
+    <div class="guide-text">
+      <p data-t="guide"></p>
+      <dl id="types"></dl>
+      <p data-t="limits"></p>
+      <p data-t="privacy"></p>
+    </div>
+  </dialog>
+  <main id="awakePane" hidden>
+    <div class="wrap">
+      <section class="settings-panel policies" aria-labelledby="policyTitle">
+        <div class="policy-heading">
+          <h2 id="policyTitle" data-t="preventSleep"></h2>
+          <button class="icon" type="button" id="readPolicies" data-hint="policyRefresh"><svg><use href="#loop"/></svg></button>
+        </div>
+        <p class="model-note" data-t="sleepModel"></p>
+        <label class="session-option boot-option">
+          <span data-t="stationary"></span>
+          <input id="stationary" type="checkbox" role="switch" aria-describedby="stationaryHelp stationaryNote" disabled>
+        </label>
+        <p id="stationaryHelp" class="setting-help" data-t="stationaryHelp"></p>
+        <p class="policy-note" id="stationaryNote" hidden></p>
+        <label class="session-option boot-option">
+          <span data-t="unworn"></span>
+          <input id="unworn" type="checkbox" role="switch" aria-describedby="unwornHelp unwornNote" disabled>
+        </label>
+        <p id="unwornHelp" class="setting-help" data-t="unwornHelp"></p>
+        <p class="policy-note" id="unwornNote" hidden></p>
+        <p class="policy-help" data-t="policyHelp"></p>
+        <p id="policyWarning" role="alert" hidden></p>
+      </section>
+      <section class="settings-panel" aria-labelledby="sessionTitle">
+        <h2 id="sessionTitle" data-t="policySession"></h2>
+        <div class="tool-status" id="sessionStatus" aria-live="polite">
+          <svg><use href="#sun"/></svg>
+          <div><strong id="awakeState"></strong><div class="status-detail" id="sessionInfo"></div></div>
+          <button class="icon" type="button" id="readSession" data-hint="sessionUpdate"><svg><use href="#loop"/></svg></button>
+        </div>
+        <p id="awakeDesc" data-t="awakeDesc"></p>
+        <label class="session-option"><span data-t="wakeInterval"></span>
+          <select id="seconds"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select>
+        </label>
+        <label class="session-option"><span data-t="wakeDuration"></span>
+          <select id="minutes">
+            <option value="15"></option><option value="30"></option><option value="60" selected></option><option value="120"></option>
+            <option value="240"></option><option value="480"></option><option value="0"></option>
+          </select>
+        </label>
+        <label class="session-option boot-option">
+          <span data-t="autoWakeLabel"></span>
+          <input id="autoWake" type="checkbox" role="switch" aria-describedby="autoWakeHelp" disabled>
+        </label>
+        <p id="autoWakeHelp" class="setting-help" data-t="autoWakeHelp"></p>
+        <p class="wake-caution" data-t="wakeCaution"></p>
+        <p id="wakeWarning" hidden role="alert"></p>
+        <button type="button" id="toggleWake" disabled></button>
+      </section>
+    </div>
+  </main>
+  <main id="adbPane" hidden>
+    <div class="wrap">
+      <div class="settings-panel">
+        <div class="tool-status" id="adbStatus" role="status">
+          <svg aria-hidden="true"><use href="#terminal"/></svg>
+          <div><strong id="adbState"></strong><div class="status-detail" data-t="adbProtocol"></div></div>
+          <button class="icon" type="button" id="readAdb" data-hint="adbRefresh"><svg><use href="#loop"/></svg></button>
+        </div>
+        <label class="session-option boot-option">
+          <span data-t="adbAuto"></span>
+          <input id="autoAdb" type="checkbox" role="switch" aria-describedby="adbHelp adbCaution" disabled>
+        </label>
+        <p id="adbHelp" class="setting-help" data-t="adbHelp"></p>
+        <p id="adbWarning" role="alert" hidden></p>
+        <div class="connect">
+          <strong data-t="adbConnect"></strong>
+          <code id="adbCommand" dir="ltr"></code>
+          <p data-t="adbAuth"></p>
+        </div>
+        <p id="adbCaution" data-t="adbCaution"></p>
+      </div>
+    </div>
+  </main>
+  <dialog id="backupPane" aria-labelledby="backupTitle">
+    <div class="guide-head">
+      <h2 id="backupTitle" data-t="backups"></h2>
+      <button class="icon" type="button" id="closeBackup" data-hint="close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="backup-body">
+      <div id="backupHome">
+        <p id="backupSummary"></p>
+        <div class="backup-actions">
+          <button id="exportFile" type="button"><svg><use href="#download"/></svg><span data-t="exportFile"></span></button>
+          <button id="importFile" type="button"><svg><use href="#upload"/></svg><span data-t="importFile"></span></button>
+          <input type="file" id="pickTxt" accept="text/plain" hidden>
+        </div>
+        <p id="backupMessage" role="status" hidden></p>
+        <div class="file-head">
+          <div><h3 data-t="localFiles"></h3><code dir="ltr">Download/PicoXR-Tools/</code></div>
+          <button class="icon" type="button" id="reloadFiles" data-hint="reloadFiles"><svg><use href="#loop"/></svg></button>
+        </div>
+        <div id="backupFiles"></div>
+        <p class="file-note" data-t="fileNote"></p>
+      </div>
+      <div id="backupPreview" hidden>
+        <strong id="previewName" dir="auto"></strong>
+        <div class="options" role="group" id="restoreModes">
+          <button type="button" class="mark" id="mergeFile" data-t="mergeFile"></button>
+          <button type="button" class="mark" id="replaceFile" data-t="replaceFile"></button>
+        </div>
+        <p id="modeHelp"></p>
+        <p id="diffSummary" role="status"></p>
+        <div id="diffList"></div>
+        <p id="reviewHint"></p>
+      </div>
+    </div>
+    <div class="review-buttons" id="reviewButtons" hidden>
+      <button type="button" id="backToFiles" data-t="backToFiles"></button>
+      <button type="button" id="stageRules" data-t="stageRules"></button>
+    </div>
+  </dialog>
+</body>
+</html>
